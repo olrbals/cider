@@ -14,7 +14,6 @@
 .site-header .chapter-nav a[aria-current="step"] { opacity:1; border:0; }
 .site-header .chapter-nav a:focus-visible { outline:2px solid currentColor; outline-offset:2px; border-radius:4px; }
 .site-header .chapter-nav span { display:inline; width:auto; min-height:0; justify-content:initial; font-size:inherit; font-weight:inherit; letter-spacing:inherit; line-height:1; }
-.site-header .chapter-nav .chapter-nav__no { font-family:"Archivo Black",Impact,sans-serif; font-weight:400; font-size:13px; letter-spacing:.02em; }
 .chapter-nav__star { flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; transition:fill .25s ease,stroke .25s ease,transform .25s ease; }
 .chapter-nav a.is-visited .chapter-nav__star { fill:currentColor; fill-opacity:.35; }
 .chapter-nav a[aria-current="step"] .chapter-nav__star { fill:currentColor; fill-opacity:1; transform:scale(1.15); }
@@ -28,5 +27,5 @@
 /* Only the 칠성몰 link is left in the utilities. */
 .site-header .header-utils > * + * { border-left:0; }
 
-@media (max-width:1100px){ .site-header .chapter-nav .chapter-nav__no { display:none; } .site-header .chapter-nav a { padding:0 8px; font-size:15px; } }
 @media (prefers-reduced-motion:reduce){ .chapter-nav__star { transition:none; } }
+@media (max-width:1100px){ .site-header .chapter-nav a { padding:0 8px; font-size:15px; } }

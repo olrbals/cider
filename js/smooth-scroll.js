@@ -24,6 +24,8 @@
     const bv = $('brand-values');
     if (bv) { const t = absTop(bv), r = span(bv); [0, .06, .40, .645, .9].forEach(p => out.push(t + r * p * .85)); out.push(t + r * .945); slowStops.set(Math.min(maxY(), Math.round(t + r * .945)), 1700); }   // 청량감 carries over into the new line, one smooth step   // + lemon-lime copy, eased in slowly
     const ko = $('korea'); if (ko) { out.push(absTop(ko)); slowStops.set(Math.min(maxY(), Math.round(absTop(ko))), 1500); }   // FEEL THE FIZZ rises in unhurried
+    // 12-06 — name story: arrive, then the 姓 → 星 turn.
+    const nm = $('name'); if (nm) { const t = absTop(nm), r = span(nm); out.push(t, t + r * .62); slowStops.set(Math.min(maxY(), Math.round(t + r * .62)), 1400); }
     const id = $('identity');
     if (id) {
       const t = absTop(id), r = span(id), hold = vh() * .7, base = Math.max(1, r - hold);
@@ -37,6 +39,9 @@
     if (hi) { const t = absTop(hi), r = span(hi); for (let i = 0; i < 8; i++) out.push(t + r * (i / 8 + (i ? .006 : 0))); }
     const rich = $('rich-flavors');
     if (rich) { const t = absTop(rich); [.9, 1.7, 2.95].forEach(s => out.push(t + vh() * s)); }
+    // 12-06 — lineup (spread) and everyday (four moments).
+    const lu = $('lineup'); if (lu) { const t = absTop(lu), r = span(lu); out.push(t, t + r * .7); }
+    const ev = $('everyday'); if (ev) { const t = absTop(ev), r = span(ev); [0, .3, .55, .8].forEach(p => out.push(t + r * p)); }
     const ft = $('footer'); if (ft) out.push(absTop(ft));
     return out.map(y => Math.min(maxY(), Math.round(y))).sort((a, b) => a - b);
   }

@@ -56,12 +56,15 @@
   <script defer src="js/header-reveal.js"></script>
   <link rel="stylesheet" href="css/polish-tokens.css">
   <link rel="stylesheet" href="css/chapter-nav.css">
+  <link rel="stylesheet" href="css/new-chapters.css">
   <script defer src="js/chapter-nav.js"></script>
+  <script defer src="js/new-chapters.js"></script>
+  <script defer src="js/fizz-sound.js"></script>
 </head>
 <body>
   <header class="site-header">
     <a class="header-logo" href="#top" aria-label="처음으로"><img class="header-logo__white" src="img/brand/lotte-chilsung-white.png" alt="롯데칠성음료" width="728" height="192"><img class="header-logo__color" src="img/brand/lotte-chilsung.png" alt="" width="728" height="192"></a>
-    <nav class="chapter-nav" aria-label="챕터"><a href="#brand-values" data-chapter="brand-values"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__no">01</span><span class="chapter-nav__label">맑음</span></a><a href="#korea" data-chapter="korea"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__no">02</span><span class="chapter-nav__label">소리</span></a><a href="#identity" data-chapter="identity"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__no">03</span><span class="chapter-nav__label">이름</span></a><a href="#history" data-chapter="history"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__no">04</span><span class="chapter-nav__label">시간</span></a><a href="#rich-flavors" data-chapter="rich-flavors"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__no">05</span><span class="chapter-nav__label">확장</span></a><a href="#footer" data-chapter="footer"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__no">06</span><span class="chapter-nav__label">끝</span></a></nav>
+    <nav class="chapter-nav" aria-label="메뉴"><a href="#brand-values" data-chapter="brand-values"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__label">브랜드 소개</span></a><a href="#name" data-chapter="name"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__label">브랜드 스토리</span></a><a href="#history" data-chapter="history"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__label">히스토리</span></a><a href="#rich-flavors" data-chapter="rich-flavors"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__label">제품</span></a><a href="#everyday" data-chapter="everyday"><svg class="chapter-nav__star" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z"/></svg><span class="chapter-nav__label">일상 속 칠성</span></a></nav>
     <div class="header-utils">
       <a class="header-utils__mall" href="https://mall.lottechilsung.co.kr/" target="_blank" rel="noopener"><img class="mall-white" src="img/brand/chilsung-mall-white.png" alt="칠성몰" height="24"><img class="mall-dark" src="img/brand/chilsung-mall-dark.png" alt="" height="24"></a>
     </div>
@@ -150,6 +153,22 @@
         <span class="section-edge-label section-edge-label--bottom-left" aria-hidden="true">BRIGHT</span>
         <span class="section-edge-label section-edge-label--top-right" aria-hidden="true">BURST</span>
         <span class="section-edge-label section-edge-label--bottom-right" aria-hidden="true">LIVELY</span>
+        <button type="button" class="fizz-sound" aria-pressed="false"><span class="fizz-sound__icon" aria-hidden="true"></span><span class="fizz-sound__label">소리 켜고 터뜨려 보기</span></button>
+      </div>
+    </section>
+
+
+    <!-- 12-06 — the name: 七姓 (seven surnames) became 七星 (seven stars). -->
+    <section class="name-story" id="name" aria-labelledby="name-title">
+      <div class="name-story__stage">
+        <p class="name-story__kicker">SINCE 1950</p>
+        <h2 class="visually-hidden" id="name-title">칠성(七星)이라는 이름의 유래</h2>
+        <div class="name-story__hanja" aria-hidden="true"><span class="name-story__seven">七</span><span class="name-story__swap"><span class="name-story__sung name-story__sung--name">姓</span><span class="name-story__sung name-story__sung--star">星</span></span></div>
+        <div class="name-story__stars" aria-hidden="true"></div>
+        <div class="name-story__lines">
+          <p class="name-story__line name-story__line--a">성이 서로 다른 일곱 사람이 모여 만든 사이다.</p>
+          <p class="name-story__line name-story__line--b">영원히 빛나라는 뜻을 담아, <b>일곱 개의 별</b>이 되었습니다.</p>
+        </div>
       </div>
     </section>
 
@@ -231,6 +250,44 @@
         <footer class="rich-signoff" id="rich-signoff" aria-label="칠성사이다" aria-hidden="true" inert hidden>
           <img src="img/brand/Chilsung_Cider_2024.webp" alt="칠성사이다" width="232" height="92">
         </footer>
+      </div>
+    </section>
+
+
+    <!-- 12-06 — one original, the flavours that grew from it. -->
+    <section class="lineup" id="lineup" aria-labelledby="lineup-title">
+      <div class="lineup__stage">
+        <h2 class="lineup__title" id="lineup-title">하나에서 피어난 맛.</h2>
+        <div class="lineup__field">
+          <figure class="lineup__origin"><img src="img/display/original-pet.png" alt="칠성사이다 오리지널" width="151" height="510"><figcaption>ORIGINAL</figcaption></figure>
+          <button type="button" class="lineup__item" style="--x:-1;--y:-.62;--c:#B9C3BE" data-desc="칼로리 걱정 없이, 칠성사이다 그대로의 청량함.">ZERO</button>
+          <button type="button" class="lineup__item" style="--x:-1.18;--y:.12;--c:#F39A2B" data-desc="칠성사이다 제로에 오렌지향을 더했어요.">ZERO<br>ORANGE</button>
+          <button type="button" class="lineup__item" style="--x:-.86;--y:.78;--c:#8CC63F" data-desc="칠성사이다 제로에 라임향을 더했어요.">ZERO<br>LIME</button>
+          <button type="button" class="lineup__item" style="--x:1;--y:-.62;--c:#F2C500" data-desc="칠성사이다 제로에 유자향을 더한 2026년의 새 맛.">ZERO<br>YUJA</button>
+          <button type="button" class="lineup__item" style="--x:1.18;--y:.12;--c:#F47C9A" data-desc="과즙 20%, 복숭아의 진한 풍미에 탄산을 더했어요.">RICH<br>PEACH</button>
+          <button type="button" class="lineup__item" style="--x:.86;--y:.78;--c:#9BCB4C" data-desc="과즙 20%, 포도의 진한 풍미에 탄산을 더했어요.">RICH<br>GRAPE</button>
+        </div>
+        <p class="lineup__desc" aria-live="polite">맛을 눌러 보세요.</p>
+      </div>
+    </section>
+
+    <!-- 12-06 — everyday: the can stays, the moments around it change. -->
+    <section class="everyday" id="everyday" aria-labelledby="everyday-title">
+      <div class="everyday__stage">
+        <h2 class="everyday__title" id="everyday-title">어디에나, 칠성.</h2>
+        <div class="everyday__scenes" aria-hidden="true">
+          <span class="everyday__word" data-scene="0">소풍</span>
+          <span class="everyday__word" data-scene="1">식탁</span>
+          <span class="everyday__word" data-scene="2">야식</span>
+          <span class="everyday__word" data-scene="3">피크닉</span>
+        </div>
+        <img class="everyday__can" src="img/hero-star/figma-hero-can.png" alt="칠성사이다 캔" width="627" height="627">
+        <ol class="everyday__captions">
+          <li data-scene="0">김밥, 삶은 계란, 그리고 칠성사이다.</li>
+          <li data-scene="1">치킨이 오는 날엔 꼭 한 병.</li>
+          <li data-scene="2">늦은 밤 라면 한 그릇 옆에도.</li>
+          <li data-scene="3">햇살 아래, 오늘의 소풍에도.</li>
+        </ol>
       </div>
     </section>
 

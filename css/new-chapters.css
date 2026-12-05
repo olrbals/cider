@@ -1,0 +1,73 @@
+/* 12-06 — new chapters: name story, lineup, everyday, FIZZ sound.
+   Same rule everywhere: one object, one line, lots of air. */
+
+/* ---------- 이름 : 七姓 → 七星 ---------- */
+.name-story { position:relative; height:240vh; background:#fff; color:#111; }
+.name-story__stage { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; overflow:hidden; }
+.name-story__kicker { margin:0; font:400 14px/1 "Archivo Black",Impact,sans-serif; letter-spacing:.18em; color:#9aa39e; }
+.name-story__hanja { display:flex; align-items:center; font-family:"Pretendard",sans-serif; font-weight:900; font-size:clamp(160px,19vw,280px); line-height:1; letter-spacing:.02em; }
+.name-story__seven { color:#111; }
+.name-story__swap { position:relative; display:inline-grid; }
+.name-story__sung { grid-area:1/1; transition:opacity .5s ease, transform .6s cubic-bezier(.22,.8,.3,1), filter .5s ease; }
+.name-story__sung--name { color:#9aa39e; }
+.name-story__sung--star { color:#00AC47; opacity:0; transform:translateY(.12em) scale(.92); filter:blur(6px); }
+.name-story.is-star .name-story__sung--name { opacity:0; transform:translateY(-.12em) scale(.92); filter:blur(6px); }
+.name-story.is-star .name-story__sung--star { opacity:1; transform:none; filter:none; }
+.name-story__stars { display:flex; gap:clamp(14px,1.6vw,22px); height:30px; }
+.name-story__stars svg { width:28px; height:28px; fill:none; stroke:#c9d1cc; stroke-width:1.6; stroke-linejoin:round; transition:fill .35s ease, stroke .35s ease, transform .35s ease; }
+.name-story__stars svg.is-on { fill:#00AC47; stroke:#00AC47; transform:scale(1.08); }
+.name-story__lines { position:relative; display:grid; text-align:center; min-height:1.6em; }
+.name-story__line { grid-area:1/1; margin:0; font-size:clamp(20px,1.7vw,26px); font-weight:500; letter-spacing:-.02em; color:#2b302d; transition:opacity .45s ease, transform .45s ease; }
+.name-story__line b { font-weight:800; color:#00AC47; }
+.name-story__line--b { opacity:0; transform:translateY(10px); }
+.name-story.is-star .name-story__line--a { opacity:0; transform:translateY(-10px); }
+.name-story.is-star .name-story__line--b { opacity:1; transform:none; }
+
+/* ---------- 확장 : lineup ---------- */
+.lineup { position:relative; height:200vh; background:#fff; color:#111; }
+.lineup__stage { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(16px,3vh,32px); overflow:hidden; --spread:0; }
+.lineup__title { margin:0; font-size:clamp(30px,2.8vw,44px); font-weight:900; letter-spacing:-.03em; }
+.lineup__field { position:relative; width:min(880px,90vw); height:min(52vh,460px); display:grid; place-items:center; }
+.lineup__origin { margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; z-index:2; }
+.lineup__origin img { height:min(40vh,360px); width:auto; }
+.lineup__origin figcaption { font:400 14px/1 "Archivo Black",Impact,sans-serif; letter-spacing:.12em; color:#00AC47; }
+.lineup__item {
+  position:absolute; left:50%; top:50%; width:118px; height:118px; margin:-59px 0 0 -59px; border-radius:50%;
+  border:2px solid var(--c); background:#fff; color:#111; cursor:pointer;
+  font:400 13px/1.15 "Archivo Black",Impact,sans-serif; letter-spacing:.04em;
+  transform:translate(calc(var(--x) * 330px * var(--spread)), calc(var(--y) * 210px * var(--spread))) scale(calc(.35 + .65 * var(--spread)));
+  opacity:var(--spread); transition:background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.lineup__item:hover, .lineup__item:focus-visible { background:var(--c); color:#fff; outline:none; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+.lineup__item[aria-pressed="true"] { background:var(--c); color:#fff; }
+.lineup__desc { margin:0; min-height:1.5em; font-size:clamp(17px,1.35vw,20px); font-weight:500; color:#5b625e; letter-spacing:-.02em; text-align:center; }
+.lineup__desc b { color:#111; font-weight:800; }
+
+/* ---------- 일상 : everyday ---------- */
+.everyday { position:relative; height:420vh; background:#F4F1EA; color:#111; transition:background-color .6s ease; }
+.everyday[data-active="1"] { background:#F7EFE6; }
+.everyday[data-active="2"] { background:#EFF1EC; }
+.everyday[data-active="3"] { background:#EEF5EC; }
+.everyday__stage { position:sticky; top:0; height:100vh; display:grid; place-items:center; overflow:hidden; }
+.everyday__title { position:absolute; top:clamp(96px,14vh,140px); left:0; right:0; margin:0; text-align:center; font-size:clamp(28px,2.6vw,40px); font-weight:900; letter-spacing:-.03em; z-index:3; }
+.everyday__scenes { position:absolute; inset:0; display:grid; place-items:center; }
+.everyday__word { grid-area:1/1; font-family:"Pretendard",sans-serif; font-weight:900; font-size:clamp(200px,24vw,380px); letter-spacing:-.06em; color:rgba(0,0,0,.05); opacity:0; transform:translateY(40px); transition:opacity .6s ease, transform .8s cubic-bezier(.22,.8,.3,1); white-space:nowrap; }
+.everyday__word.is-on { opacity:1; transform:none; }
+.everyday__can { position:relative; z-index:2; width:min(46vh,420px); height:auto; filter:drop-shadow(0 30px 40px rgba(0,0,0,.12)); }
+.everyday__captions { position:absolute; bottom:clamp(64px,11vh,110px); left:0; right:0; margin:0; padding:0; list-style:none; display:grid; text-align:center; z-index:3; }
+.everyday__captions li { grid-area:1/1; font-size:clamp(20px,1.7vw,26px); font-weight:600; letter-spacing:-.02em; opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease; }
+.everyday__captions li.is-on { opacity:1; transform:none; }
+
+/* ---------- 소리 : FIZZ sound toggle ---------- */
+.fizz-sound { position:absolute; left:50%; bottom:clamp(40px,8vh,80px); transform:translateX(-50%); z-index:6;
+  display:flex; align-items:center; gap:10px; min-height:48px; padding:0 22px; border:2px solid #0E6B3C; border-radius:999px;
+  background:rgba(255,255,255,.7); color:#0E6B3C; font:700 15px/1 "Pretendard",sans-serif; letter-spacing:-.01em; cursor:pointer; pointer-events:auto; }
+.fizz-sound:hover, .fizz-sound:focus-visible { background:#fff; outline:none; }
+.fizz-sound[aria-pressed="true"] { background:#0E6B3C; color:#fff; }
+.fizz-sound__icon { width:18px; height:14px; background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M1 5h3l4-4v12L4 9H1z' fill='black'/%3E%3Cpath d='M11 4.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M13.5 2c1.8 1.4 2.7 3 2.7 5s-.9 3.6-2.7 5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14'%3E%3Cpath d='M1 5h3l4-4v12L4 9H1z' fill='black'/%3E%3Cpath d='M11 4.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5M13.5 2c1.8 1.4 2.7 3 2.7 5s-.9 3.6-2.7 5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+@media (prefers-reduced-motion:reduce){
+  .name-story__sung,.name-story__line,.everyday__word,.everyday__captions li,.everyday,.lineup__item{transition:none}
+}
