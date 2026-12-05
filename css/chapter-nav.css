@@ -1,0 +1,32 @@
+/* 12-06 — chapter navigation: the seven-stars idea as a working menu.
+   Replaces the corporate (non-clickable) menu. Each star links to a chapter;
+   the current chapter's star is filled, visited ones are filled softly. */
+.site-header .chapter-nav { display:flex; align-items:center; gap:clamp(4px,1vw,14px); }
+.site-header .chapter-nav a {
+  display:flex; align-items:center; gap:8px; min-height:44px; padding:0 12px;
+  color:inherit; text-decoration:none; border:0;
+  pointer-events:auto !important; cursor:pointer !important;
+  font-size:17px; font-weight:700; letter-spacing:-.01em; white-space:nowrap;
+  opacity:.72; transition:opacity .2s ease;
+}
+.site-header .chapter-nav a:hover,
+.site-header .chapter-nav a:focus-visible,
+.site-header .chapter-nav a[aria-current="step"] { opacity:1; border:0; }
+.site-header .chapter-nav a:focus-visible { outline:2px solid currentColor; outline-offset:2px; border-radius:4px; }
+.site-header .chapter-nav span { display:inline; width:auto; min-height:0; justify-content:initial; font-size:inherit; font-weight:inherit; letter-spacing:inherit; line-height:1; }
+.site-header .chapter-nav .chapter-nav__no { font-family:"Archivo Black",Impact,sans-serif; font-weight:400; font-size:13px; letter-spacing:.02em; }
+.chapter-nav__star { flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; transition:fill .25s ease,stroke .25s ease,transform .25s ease; }
+.chapter-nav a.is-visited .chapter-nav__star { fill:currentColor; fill-opacity:.35; }
+.chapter-nav a[aria-current="step"] .chapter-nav__star { fill:currentColor; fill-opacity:1; transform:scale(1.15); }
+
+/* On the white peek bar the stars take the brand green. */
+.site-header.is-off-hero.is-peek .chapter-nav__star { stroke:#00AC47; }
+.site-header.is-off-hero.is-peek .chapter-nav a.is-visited .chapter-nav__star,
+.site-header.is-off-hero.is-peek .chapter-nav a[aria-current="step"] .chapter-nav__star { fill:#00AC47; }
+.site-header.is-off-hero.is-peek .chapter-nav a[aria-current="step"] { color:#0E6B3C; }
+
+/* Only the 칠성몰 link is left in the utilities. */
+.site-header .header-utils > * + * { border-left:0; }
+
+@media (max-width:1100px){ .site-header .chapter-nav .chapter-nav__no { display:none; } .site-header .chapter-nav a { padding:0 8px; font-size:15px; } }
+@media (prefers-reduced-motion:reduce){ .chapter-nav__star { transition:none; } }
